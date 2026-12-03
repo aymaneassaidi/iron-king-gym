@@ -1,0 +1,113 @@
+/* Base page font and prevent horizontal scroll on mobile */
+body {
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+}
+
+/* Scroll reveal animation (kept subtle so it doesn't feel sluggish) */
+.reveal {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0) scale(0.98);
+    transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity, transform;
+}
+.reveal.active {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Staggered delays for card rows */
+.delay-100 { transition-delay: 100ms; }
+.delay-200 { transition-delay: 200ms; }
+.delay-300 { transition-delay: 300ms; }
+
+/* Gold-to-red gradient text for main headings */
+.text-athletic-gradient {
+    background: linear-gradient(135deg, #FDE047 0%, #EAB308 45%, #EF4444 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Faint grid background in the hero section */
+.bg-grid-pattern {
+    background-size: 44px 44px;
+    background-image: 
+        linear-gradient(to right, rgba(234, 179, 8, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(234, 179, 8, 0.05) 1px, transparent 1px);
+}
+
+/* Custom range slider for the weight estimator */
+input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    background: transparent;
+    cursor: pointer;
+}
+input[type="range"]::-webkit-slider-runnable-track {
+    height: 6px;
+    border-radius: 999px;
+    background: rgba(234, 179, 8, 0.25);
+}
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #EAB308;
+    margin-top: -6px;
+    box-shadow: 0 0 12px rgba(234, 179, 8, 0.6);
+    transition: transform 0.15s ease;
+}
+input[type="range"]::-webkit-slider-thumb:hover {
+    transform: scale(1.2);
+}
+
+/* Custom cursor only for mouse/trackpad users */
+@media (pointer: fine) {
+    body.custom-cursor-enabled,
+    body.custom-cursor-enabled a,
+    body.custom-cursor-enabled button,
+    body.custom-cursor-enabled input,
+    body.custom-cursor-enabled select {
+        cursor: none;
+    }
+    #cursor-dot {
+        width: 8px;
+        height: 8px;
+        background-color: #EAB308;
+        border-radius: 50%;
+        position: fixed;
+        top: 0;
+        left: 0;
+        pointer-events: none;
+        z-index: 9999;
+        will-change: transform;
+        transition: width 0.2s, height 0.2s, background-color 0.2s;
+    }
+    #cursor-ring {
+        width: 36px;
+        height: 36px;
+        border: 1.5px solid rgba(234, 179, 8, 0.55);
+        border-radius: 50%;
+        position: fixed;
+        top: 0;
+        left: 0;
+        pointer-events: none;
+        z-index: 9998;
+        will-change: transform;
+        transition: width 0.25s ease-out, height 0.25s ease-out, border-color 0.25s, background-color 0.25s;
+    }
+    /* Enlarge ring slightly when hovering interactive items */
+    body.cursor-active #cursor-dot {
+        width: 12px;
+        height: 12px;
+        background-color: #EF4444;
+    }
+    body.cursor-active #cursor-ring {
+        width: 52px;
+        height: 52px;
+        border-color: #EF4444;
+        background-color: rgba(239, 68, 68, 0.08);
+    }
+}

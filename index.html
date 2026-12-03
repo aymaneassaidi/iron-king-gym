@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IRON KING GYM | Elite Bodybuilding & Fitness — Limited Time Promo</title>
+    
+    <!-- Fonts: Oswald for headings, Inter & Montserrat for body/UI -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Montserrat:wght@600;700;800;900&amp;family=Oswald:wght@600;700&amp;display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CDN for quick styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Main stylesheet -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Theme colors & custom animations -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Oswald', 'Montserrat', 'sans-serif'],
+                        montserrat: ['Montserrat', 'sans-serif'],
+                    },
+                    colors: {
+                        gold: {
+                            400: '#FACC15',
+                            500: '#EAB308',
+                            600: '#CA8A04',
+                        },
+                        crimson: {
+                            500: '#EF4444',
+                            600: '#DC2626',
+                        },
+                        obsidian: {
+                            950: '#050507',
+                            900: '#09090B',
+                            800: '#121216',
+                            700: '#1A1A21',
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-glow': 'pulseGlow 3s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translate3d(0, 0, 0)' },
+                            '50%': { transform: 'translate3d(0, -12px, 0)' },
+                        },
+                        pulseGlow: {
+                            '0%, 100%': { opacity: '0.4', transform: 'scale(1)' },
+                            '50%': { opacity: '0.7', transform: 'scale(1.05)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-zinc-50 text-zinc-900 dark:bg-obsidian-950 dark:text-zinc-100 transition-colors duration-300 selection:bg-gold-500 selection:text-obsidian-950">
+
+    <!-- Custom cursor nodes (hidden on touch/mobile) -->
+    <div id="cursor-dot" class="hidden md:block" aria-hidden="true"></div>
+    <div id="cursor-ring" class="hidden md:block" aria-hidden="true"></div>
+
+    <!-- Top announcement strip -->
+    <div class="bg-gradient-to-r from-obsidian-900 via-zinc-900 to-obsidian-900 dark:from-gold-500 dark:via-amber-500 dark:to-crimson-600 text-white dark:text-obsidian-950 text-xs sm:text-sm font-bold py-2 px-4 text-center tracking-wide relative z-50">
+        <span class="inline-flex items-center gap-2">
+            <i class="fa-solid fa-bolt animate-pulse"></i>
+            <span>FLASH FOUNDERS PROMO: GET UP TO <strong>50% OFF</strong> + FREE BODY SCAN &amp; 2 PT SESSIONS — CODE: <span class="underline font-black">IRON50</span></span>
+        </span>
+    </div>
+
+    <!-- Sticky header -->
+    <header id="navbar" class="sticky top-0 inset-x-0 z-40 transition-all duration-300 backdrop-blur-xl bg-white/80 dark:bg-obsidian-950/80 border-b border-zinc-200/70 dark:border-zinc-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-3 group interactive-el">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-gold-400 via-amber-500 to-crimson-600 flex items-center justify-center text-obsidian-950 shadow-lg shadow-gold-500/20 group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-dumbbell text-xl -rotate-45"></i>
+                    </div>
+                    <div>
+                        <span class="font-display text-2xl font-bold tracking-wider block leading-none uppercase">IRON <span class="text-gold-500">KING</span></span>
+                        <span class="text-[10px] uppercase tracking-[0.22em] text-zinc-500 dark:text-zinc-400 font-semibold">Elite Performance Club</span>
+                    </div>
+                </a>
+
+                <!-- Main nav links -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-semibold">
+                    <a href="#promo" class="hover:text-gold-500 transition-colors interactive-el">Limited Promo</a>
+                    <a href="#facilities" class="hover:text-gold-500 transition-colors interactive-el">Facilities</a>
+                    <a href="#estimator" class="hover:text-gold-500 transition-colors interactive-el">Macro Estimator</a>
+                    <a href="#pricing" class="hover:text-gold-500 transition-colors interactive-el">Memberships</a>
+                </nav>
+
+                <!-- Theme toggle, CTA button & mobile menu -->
+                <div class="flex items-center gap-3">
+                    <button id="theme-toggle" aria-label="Toggle color theme" class="w-10 h-10 rounded-xl bg-zinc-200/80 dark:bg-obsidian-800 border border-zinc-300/60 dark:border-zinc-700/70 hover:border-gold-500 flex items-center justify-center text-zinc-700 dark:text-gold-400 transition-all interactive-el">
+                        <i id="theme-icon" class="fa-solid fa-sun text-base"></i>
+                    </button>
+
+                    <button type="button" onclick="openClaimModal(this.dataset.offer, this)" data-offer="3-Month Transformation Promo" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-gold-500 to-amber-600 hover:from-gold-400 hover:to-amber-500 text-obsidian-950 font-extrabold text-sm shadow-lg shadow-gold-500/25 hover:-translate-y-0.5 transition-all interactive-el">
+                        <span>Claim 50% Off</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </button>
+
+                    <button id="mobile-menu-btn" type="button" aria-label="Open menu" aria-expanded="false" class="md:hidden w-10 h-10 rounded-xl bg-zinc-200/80 dark:bg-obsidian-800 flex items-center justify-center text-zinc-800 dark:text-zinc-100">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile nav dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-obsidian-900 border-b border-zinc-200 dark:border-zinc-800 px-4 pt-3 pb-6 space-y-2">
+            <a href="#promo" class="mobile-link block py-2.5 px-3 rounded-xl hover:bg-zinc-100 dark:hover:bg-obsidian-800 font-semibold">Limited Promo</a>
+            <a href="#facilities" class="mobile-link block py-2.5 px-3 rounded-xl hover:bg-zinc-100 dark:hover:bg-obsidian-800 font-semibold">Facilities &amp; Coaching</a>
+            <a href="#estimator" class="mobile-link block py-2.5 px-3 rounded-xl hover:bg-zinc-100 dark:hover:bg-obsidian-800 font-semibold">Macro &amp; Goal Estimator</a>
+            <a href="#pricing" class="mobile-link block py-2.5 px-3 rounded-xl hover:bg-zinc-100 dark:hover:bg-obsidian-800 font-semibold">Memberships</a>
+            <button type="button" onclick="openClaimModal('3-Month Transformation Promo', this)" class="w-full mt-2 py-3 px-4 rounded-xl bg-gradient-to-r from-gold-500 to-amber-600 text-obsidian-950 font-extrabold text-center">
+                Claim 50% Promo Now
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero section -->
+    <section id="promo" class="relative pt-16 pb-24 lg:pt-24 lg:pb-32 overflow-hidden bg-grid-pattern">
+        <!-- Soft background glow blobs -->
+        <div class="absolute -top-24 left-1/4 w-[28rem] h-[28rem] bg-gold-500/15 rounded-full blur-[130px] pointer-events-none animate-pulse-glow"></div>
+        <div class="absolute bottom-0 right-1/5 w-[24rem] h-[24rem] bg-crimson-600/15 rounded-full blur-[120px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left side: headline, timer, buttons -->
+                <div class="lg:col-span-7 text-center lg:text-left space-y-7">
+                    <div class="reveal inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-gold-500/10 border border-gold-500/30 text-gold-600 dark:text-gold-400 text-xs font-bold uppercase tracking-widest">
+                        <span class="w-2 h-2 rounded-full bg-crimson-500 animate-ping"></span>
+                        <span>Limited Time Promo • Only 19 Spots Left</span>
+                    </div>
+
+                    <h1 class="reveal delay-100 font-display text-5xl sm:text-6xl lg:text-7xl font-bold uppercase leading-[1.05] tracking-tight">
+                        FORGE AN UNSTOPPABLE <br>
+                        <span class="text-athletic-gradient">PHYSIQUE AT 50% OFF</span>
+                    </h1>
+
+                    <p class="reveal delay-200 text-base sm:text-lg text-zinc-600 dark:text-zinc-400 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        Step into a championship-grade bodybuilding sanctuary equipped with calibrated competition plates, custom biomechanics machines, and IFBB-certified coaches. Lock in our biggest seasonal discount before the timer hits zero.
+                    </p>
+
+                    <!-- Countdown box (updated every second in script.js) -->
+                    <div class="reveal delay-200 max-w-md mx-auto lg:mx-0 p-4 rounded-2xl bg-white/90 dark:bg-obsidian-900/90 border border-zinc-200 dark:border-zinc-800 shadow-xl backdrop-blur-md">
+                        <div class="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-3">
+                            <span><i class="fa-regular fa-clock text-crimson-500 mr-1.5"></i>Promo Offer Expires In:</span>
+                            <span class="text-gold-500">Code: IRON50</span>
+                        </div>
+                        <div class="grid grid-cols-4 gap-2.5 text-center">
+                            <div class="p-2.5 rounded-xl bg-zinc-100 dark:bg-obsidian-800 border border-zinc-200/80 dark:border-zinc-700/60">
+                                <span id="cd-days" class="font-display text-2xl sm:text-3xl font-bold text-zinc-900 dark:text-white block">02</span>
+                                <span class="text-[10px] uppercase tracking-widest text-zinc-500 font-semibold">Days</span>
+                            </div>
+                            <div class="p-2.5 rounded-xl bg-zinc-100 dark:bg-obsidian-800 border border-zinc-200/80 dark:border-zinc-700/60">
+                                <span id="cd-hours" class="font-display text-2xl sm:text-3xl font-bold text-zinc-900 dark:text-white block">14</span>
+                                <span class="text-[10px] uppercase tracking-widest text-zinc-500 font-semibold">Hours</span>
+                            </div>
+                            <div class="p-2.5 rounded-xl bg-zinc-100 dark:bg-obsidian-800 border border-zinc-200/80 dark:border-zinc-700/60">
+                                <span id="cd-mins" class="font-display text-2xl sm:text-3xl font-bold text-gold-500 block">45</span>
+                                <span class="text-[10px] uppercase tracking-widest text-zinc-500 font-semibold">Mins</span>
+                            </div>
+                            <div class="p-2.5 rounded-xl bg-zinc-100 dark:bg-obsidian-800 border border-zinc-200/80 dark:border-zinc-700/60">
+                                <span id="cd-secs" class="font-display text-2xl sm:text-3xl font-bold text-crimson-500 block">30</span>
+                                <span class="text-[10px] uppercase tracking-widest text-zinc-500 font-semibold">Secs</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="reveal delay-300 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-1">
+                        <button type="button" onclick="openClaimModal('3-Month Transformation Promo', this)" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-gold-500 via-amber-500 to-crimson-600 text-obsidian-950 font-black text-base uppercase tracking-wide shadow-xl shadow-gold-500/25 hover:shadow-gold-500/40 hover:-translate-y-1 transition-all flex items-center justify-center gap-3 interactive-el">
+                            <span>Claim Promo Voucher</span>
+                            <i class="fa-solid fa-fire-flame-curved"></i>
+                        </button>
+                        <a href="#pricing" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-white dark:bg-obsidian-800 border border-zinc-200 dark:border-zinc-700 hover:border-gold-500 dark:hover:border-gold-500 font-bold text-base transition-all flex items-center justify-center gap-2 interactive-el">
+                            <span>View Pricing Tiers</span>
+                            <i class="fa-solid fa-chevron-down text-xs text-gold-500"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right side: gym photo card + floating badges -->
+                <div class="lg:col-span-5 reveal delay-200">
+                    <div class="relative mx-auto max-w-md lg:max-w-none">
+                        <div class="animate-float absolute -top-5 -left-4 z-20 px-4 py-3 rounded-2xl bg-obsidian-900 text-white border border-gold-500/40 shadow-2xl flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-gold-500/20 text-gold-400 flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-trophy"></i>
+                            </div>
+                            <div>
+                                <div class="text-xs text-zinc-400 font-medium">Member Rating</div>
+                                <div class="text-sm font-extrabold text-white">4.98 / 5.0 <span class="text-gold-400">★★★★★</span></div>
+                            </div>
+                        </div>
+
+                        <div class="relative rounded-3xl overflow-hidden border-2 border-zinc-200/80 dark:border-zinc-800 shadow-2xl group">
+                            <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Elite Bodybuilding Training Floor" class="w-full h-[460px] sm:h-[520px] object-cover object-center group-hover:scale-105 transition-transform duration-700">
+                            <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950 via-obsidian-950/30 to-transparent"></div>
+                            
+                            <div class="absolute bottom-0 inset-x-0 p-6 sm:p-8 text-white">
+                                <div class="inline-block px-3 py-1 rounded-lg bg-crimson-600 text-xs font-extrabold uppercase tracking-wider mb-2">
+                                    All-Access VIP Pass
+                                </div>
+                                <h3 class="font-display text-2xl sm:text-3xl font-bold uppercase tracking-wide">
+                                    24/7 Iron Sanctuary &amp; Recovery Spa
+                                </h3>
+                                <p class="text-sm text-zinc-300 mt-1">
+                                    Includes Infrared Sauna, Cold Plunge, InBody 970 Analysis &amp; Custom Macro Blueprint.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="hidden sm:flex absolute -bottom-5 -right-4 z-20 px-5 py-3.5 rounded-2xl bg-white dark:bg-obsidian-800 border border-zinc-200 dark:border-zinc-700 shadow-xl items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-crimson-500/15 text-crimson-500 flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-dumbbell"></i>
+                            </div>
+                            <div>
+                                <div class="font-display text-xl font-bold leading-none">15,000 SQ.FT</div>
+                                <div class="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">Pro Competition Equipment</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Facilities grid -->
+    <section id="facilities" class="py-20 lg:py-28 bg-white dark:bg-obsidian-900 border-y border-zinc-200/70 dark:border-zinc-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                <span class="text-xs font-extrabold uppercase tracking-[0.25em] text-gold-500">Unmatched Standards</span>
+                <h2 class="font-display text-4xl sm:text-5xl font-bold uppercase mt-2">
+                    BUILT FOR SERIOUS <span class="text-athletic-gradient">HYPERTROPHY &amp; STRENGTH</span>
+                </h2>
+                <p class="text-zinc-600 dark:text-zinc-400 mt-4 text-base sm:text-lg">
+                    Every square foot of Iron King Gym is engineered to eliminate excuses and accelerate muscle growth.
+                </p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+                <div class="reveal p-7 rounded-3xl bg-zinc-50 dark:bg-obsidian-800/80 border border-zinc-200/80 dark:border-zinc-800 hover:border-gold-500/60 transition-all duration-300 group interactive-el">
+                    <div class="w-14 h-14 rounded-2xl bg-gold-500/15 text-gold-500 flex items-center justify-center text-2xl mb-6 group-hover:scale-110 group-hover:bg-gold-500 group-hover:text-obsidian-950 transition-all">
+                        <i class="fa-solid fa-weight-hanging"></i>
+                    </div>
+                    <h3 class="font-display text-2xl font-bold uppercase mb-2">Calibrated Iron &amp; Plate-Loaded</h3>
+                    <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                        Full Arsenal Strength, Prime Fitness, and Eleiko calibrated kilo plates with dumbbells up to 150 lbs.
+                    </p>
+                </div>
+
+                <div class="reveal delay-100 p-7 rounded-3xl bg-zinc-50 dark:bg-obsidian-800/80 border border-zinc-200/80 dark:border-zinc-800 hover:border-gold-500/60 transition-all duration-300 group interactive-el">
+                    <div class="w-14 h-14 rounded-2xl bg-crimson-500/15 text-crimson-500 flex items-center justify-center text-2xl mb-6 group-hover:scale-110 group-hover:bg-crimson-500 group-hover:text-white transition-all">
+                        <i class="fa-solid fa-user-ninja"></i>
+                    </div>
+                    <h3 class="font-display text-2xl font-bold uppercase mb-2">IFBB Pro &amp; Biomechanics Coaches</h3>
+                    <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                        1-on-1 posing, hypertrophy programming, and strength periodization tailored to your exact limb lengths.
+                    </p>
+                </div>
+
+                <div class="reveal delay-200 p-7 rounded-3xl bg-zinc-50 dark:bg-obsidian-800/80 border border-zinc-200/80 dark:border-zinc-800 hover:border-gold-500/60 transition-all duration-300 group interactive-el">
+                    <div class="w-14 h-14 rounded-2xl bg-gold-500/15 text-gold-500 flex items-center justify-center text-2xl mb-6 group-hover:scale-110 group-hover:bg-gold-500 group-hover:text-obsidian-950 transition-all">
+                        <i class="fa-solid fa-snowflake"></i>
+                    </div>
+                    <h3 class="font-display text-2xl font-bold uppercase mb-2">Contrast Recovery Lounge</h3>
+                    <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                        Accelerate CNS recovery and reduce inflammation with 39°F cold plunges, infrared saunas, and Normatec boots.
+                    </p>
+                </div>
+
+                <div class="reveal p-7 rounded-3xl bg-zinc-50 dark:bg-obsidian-800/80 border border-zinc-200/80 dark:border-zinc-800 hover:border-gold-500/60 transition-all duration-300 group interactive-el">
+                    <div class="w-14 h-14 rounded-2xl bg-crimson-500/15 text-crimson-500 flex items-center justify-center text-2xl mb-6 group-hover:scale-110 group-hover:bg-crimson-500 group-hover:text-white transition-all">
+                        <i class="fa-solid fa-heart-pulse"></i>
+                    </div>
+                    <h3 class="font-display text-2xl font-bold uppercase mb-2">InBody 970 Composition Lab</h3>
+                    <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                        Monthly segmental lean muscle and visceral fat tracking so every bulking or cutting phase is data-driven.
+                    </p>
+                </div>
+
+                <div class="reveal delay-100 p-7 rounded-3xl bg-zinc-50 dark:bg-obsidian-800/80 border border-zinc-200/80 dark:border-zinc-800 hover:border-gold-500/60 transition-all duration-300 group interactive-el">
+                    <div class="w-14 h-14 rounded-2xl bg-gold-500/15 text-gold-500 flex items-center justify-center text-2xl mb-6 group-hover:scale-110 group-hover:bg-gold-500 group-hover:text-obsidian-950 transition-all">
+                        <i class="fa-solid fa-blender"></i>
+                    </div>
+                    <h3 class="font-display text-2xl font-bold uppercase mb-2">Anabolic Fuel &amp; Macro Bar</h3>
+                    <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                        Fresh isolate shakes, intra-workout cyclic dextrin blends, and weighed meal-prep boxes ready post-session.
+                    </p>
+                </div>
+
+                <div class="reveal delay-200 p-7 rounded-3xl bg-zinc-50 dark:bg-obsidian-800/80 border border-zinc-200/80 dark:border-zinc-800 hover:border-gold-500/60 transition-all duration-300 group interactive-el">
+                    <div class="w-14 h-14 rounded-2xl bg-crimson-500/15 text-crimson-500 flex items-center justify-center text-2xl mb-6 group-hover:scale-110 group-hover:bg-crimson-500 group-hover:text-white transition-all">
+                        <i class="fa-solid fa-camera"></i>
+                    </div>
+                    <h3 class="font-display text-2xl font-bold uppercase mb-2">Dedicated Posing &amp; Lighting Studio</h3>
+                    <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                        Full-wall mirrors with overhead stage down-lighting designed to showcase every striation and symmetry detail.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Calorie & macro calculator -->
+    <section id="estimator" class="py-20 lg:py-28 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-10 items-center">
+                <div class="lg:col-span-5 space-y-5 reveal">
+                    <span class="text-xs font-extrabold uppercase tracking-[0.25em] text-crimson-500">Interactive Tool</span>
+                    <h2 class="font-display text-4xl sm:text-5xl font-bold uppercase leading-tight">
+                        ESTIMATE YOUR <span class="text-athletic-gradient">90-DAY TRANSFORMATION</span>
+                    </h2>
+                    <p class="text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                        Adjust your current weight and primary training objective to preview your daily caloric target, protein intake, and projected 12-week progress under our coaching protocol.
+                    </p>
+                    <div class="p-4 rounded-2xl bg-gold-500/10 border border-gold-500/30 text-sm text-zinc-700 dark:text-zinc-300 flex items-start gap-3">
+                        <i class="fa-solid fa-circle-info text-gold-500 mt-0.5"></i>
+                        <span>All promo memberships include a <strong>free custom nutrition plan</strong> calibrated to these exact numbers.</span>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 reveal delay-100">
+                    <div class="p-6 sm:p-8 rounded-3xl bg-white dark:bg-obsidian-900 border border-zinc-200 dark:border-zinc-800 shadow-2xl space-y-6">
+                        <!-- Weight slider -->
+                        <div>
+                            <div class="flex justify-between items-center mb-2">
+                                <label for="weight-slider" class="text-sm font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">Current Bodyweight</label>
+                                <span class="font-display text-2xl font-bold text-gold-500"><span id="weight-val">82</span> kg / <span id="weight-lbs">181</span> lbs</span>
+                            </div>
+                            <input id="weight-slider" type="range" min="45" max="150" value="82" class="w-full interactive-el">
+                        </div>
+
+                        <!-- Goal buttons -->
+                        <div>
+                            <label class="text-sm font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 block mb-3">Primary Physique Goal</label>
+                            <div class="grid grid-cols-3 gap-3">
+                                <button type="button" data-goal="cut" class="goal-btn py-3 px-3 rounded-xl border text-xs sm:text-sm font-bold uppercase tracking-wide transition-all interactive-el border-zinc-200 dark:border-zinc-700 hover:border-gold-500">
+                                    <i class="fa-solid fa-fire block text-base mb-1 text-crimson-500"></i>Shred &amp; Cut
+                                </button>
+                                <button type="button" data-goal="recomp" class="goal-btn active py-3 px-3 rounded-xl border text-xs sm:text-sm font-bold uppercase tracking-wide transition-all interactive-el border-gold-500 bg-gold-500/15 text-gold-600 dark:text-gold-400">
+                                    <i class="fa-solid fa-bolt block text-base mb-1 text-gold-500"></i>Lean Recomp
+                                </button>
+                                <button type="button" data-goal="bulk" class="goal-btn py-3 px-3 rounded-xl border text-xs sm:text-sm font-bold uppercase tracking-wide transition-all interactive-el border-zinc-200 dark:border-zinc-700 hover:border-gold-500">
+                                    <i class="fa-solid fa-dumbbell block text-base mb-1 text-amber-500"></i>Mass &amp; Size
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Calculated results -->
+                        <div class="grid grid-cols-3 gap-3 sm:gap-4 pt-2">
+                            <div class="p-4 rounded-2xl bg-zinc-50 dark:bg-obsidian-800 border border-zinc-200/80 dark:border-zinc-700/60 text-center">
+                                <div class="text-xs text-zinc-500 uppercase font-bold">Daily Calories</div>
+                                <div id="res-calories" class="font-display text-2xl sm:text-3xl font-bold text-zinc-900 dark:text-white mt-1">2,620</div>
+                                <div class="text-[11px] text-gold-500 font-semibold">kcal / day</div>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-zinc-50 dark:bg-obsidian-800 border border-zinc-200/80 dark:border-zinc-700/60 text-center">
+                                <div class="text-xs text-zinc-500 uppercase font-bold">Daily Protein</div>
+                                <div id="res-protein" class="font-display text-2xl sm:text-3xl font-bold text-gold-500 mt-1">180g</div>
+                                <div class="text-[11px] text-zinc-400 font-semibold">2.2g per kg</div>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-zinc-50 dark:bg-obsidian-800 border border-zinc-200/80 dark:border-zinc-700/60 text-center">
+                                <div class="text-xs text-zinc-500 uppercase font-bold">90-Day Outlook</div>
+                                <div id="res-outcome" class="font-display text-lg sm:text-xl font-bold text-crimson-500 mt-2 leading-tight">+3.5kg Lean / -4% BF</div>
+                            </div>
+                        </div>
+
+                        <button type="button" data-plan="Custom Macro + 3-Month Promo" onclick="openClaimModal(this.dataset.plan, this)" class="w-full py-3.5 rounded-2xl bg-zinc-900 dark:bg-white text-white dark:text-obsidian-950 font-extrabold text-sm uppercase tracking-wider hover:bg-gold-500 dark:hover:bg-gold-500 dark:hover:text-obsidian-950 transition-all interactive-el">
+                            Lock In This Blueprint With 50% Promo <i class="fa-solid fa-arrow-right ml-1.5"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Membership pricing plans -->
+    <section id="pricing" class="py-20 lg:py-28 bg-white dark:bg-obsidian-900 border-t border-zinc-200/70 dark:border-zinc-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                <span class="text-xs font-extrabold uppercase tracking-[0.25em] text-gold-500">Limited Time Promo Pricing</span>
+                <h2 class="font-display text-4xl sm:text-5xl font-bold uppercase mt-2">
+                    CHOOSE YOUR <span class="text-athletic-gradient">MEMBERSHIP TIER</span>
+                </h2>
+                <p class="text-zinc-600 dark:text-zinc-400 mt-4">
+                    Zero initiation fees when you claim your spot before the countdown ends.
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-3 gap-8 items-stretch">
+                
+                <!-- Starter plan -->
+                <div class="reveal p-8 rounded-3xl bg-zinc-50 dark:bg-obsidian-800/70 border border-zinc-200 dark:border-zinc-800 flex flex-col justify-between hover:-translate-y-1.5 transition-all duration-300">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-extrabold uppercase tracking-widest text-zinc-500">Monthly Flexible</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-zinc-200 dark:bg-obsidian-700 text-xs font-bold">25% OFF</span>
+                        </div>
+                        <h3 class="font-display text-3xl font-bold uppercase">Iron Starter</h3>
+                        <div class="mt-4 flex items-baseline gap-2">
+                            <span class="font-display text-5xl font-bold">$59</span>
+                            <span class="text-zinc-400 line-through text-lg">$79</span>
+                            <span class="text-sm text-zinc-500">/ month</span>
+                        </div>
+                        <p class="text-sm text-zinc-600 dark:text-zinc-400 mt-3">
+                            Full 24/7 access to our bodybuilding floor and locker rooms.
+                        </p>
+
+                        <ul class="mt-6 space-y-3.5 text-sm border-t border-zinc-200 dark:border-zinc-700/70 pt-6">
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-gold-500"></i> 24/7 Unlimited Gym Floor Access</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-gold-500"></i> 1 Free InBody 970 Composition Scan</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-gold-500"></i> Posing Room &amp; Heavy Dumbbell Zone</li>
+                            <li class="flex items-center gap-3 text-zinc-400"><i class="fa-solid fa-xmark"></i> 1-on-1 Personal Training Sessions</li>
+                            <li class="flex items-center gap-3 text-zinc-400"><i class="fa-solid fa-xmark"></i> Unlimited Cold Plunge &amp; Sauna</li>
+                        </ul>
+                    </div>
+
+                    <button type="button" onclick="openClaimModal('Iron Starter ($59/mo)', this)" class="mt-8 w-full py-3.5 rounded-2xl border-2 border-zinc-900 dark:border-zinc-700 hover:border-gold-500 dark:hover:border-gold-500 font-extrabold text-sm uppercase tracking-wider transition-all interactive-el">
+                        Select Starter
+                    </button>
+                </div>
+
+                <!-- Featured 3-month plan -->
+                <div class="reveal delay-100 relative p-8 rounded-3xl bg-obsidian-950 text-white border-2 border-gold-500 shadow-2xl shadow-gold-500/20 flex flex-col justify-between lg:-translate-y-3">
+                    <div class="absolute -top-4 inset-x-0 flex justify-center">
+                        <span class="px-4 py-1 rounded-full bg-gradient-to-r from-gold-400 via-amber-500 to-crimson-600 text-obsidian-950 text-xs font-black uppercase tracking-widest shadow-lg">
+                            ★ Best Value • 50% Flash Promo
+                        </span>
+                    </div>
+
+                    <div>
+                        <div class="flex items-center justify-between mb-4 mt-2">
+                            <span class="text-xs font-extrabold uppercase tracking-widest text-gold-400">90-Day Accelerator</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-crimson-600 text-white text-xs font-extrabold">SAVE $225</span>
+                        </div>
+                        <h3 class="font-display text-3xl font-bold uppercase text-white">3-Month Pro Promo</h3>
+                        <div class="mt-4 flex items-baseline gap-2">
+                            <span class="font-display text-5xl font-bold text-gold-400">$149</span>
+                            <span class="text-zinc-500 line-through text-lg">$299</span>
+                            <span class="text-sm text-zinc-400">/ 3 months</span>
+                        </div>
+                        <p class="text-sm text-zinc-300 mt-3">
+                            Our signature transformation bundle with personal coaching and custom macros.
+                        </p>
+
+                        <ul class="mt-6 space-y-3.5 text-sm border-t border-zinc-800 pt-6">
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-gold-400"></i> <strong>24/7 All-Access VIP Pass</strong></li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-gold-400"></i> <strong>2 Private 1-on-1 PT Sessions</strong></li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-gold-400"></i> Custom Hypertrophy &amp; Macro Plan</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-gold-400"></i> Bi-Weekly InBody 970 Scans</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-gold-400"></i> Weekend Sauna &amp; Cold Plunge Access</li>
+                        </ul>
+                    </div>
+
+                    <button type="button" onclick="openClaimModal('3-Month Pro Promo ($149)', this)" class="mt-8 w-full py-4 rounded-2xl bg-gradient-to-r from-gold-500 via-amber-500 to-crimson-600 text-obsidian-950 font-black text-sm uppercase tracking-wider shadow-lg shadow-gold-500/30 hover:shadow-gold-500/50 hover:-translate-y-0.5 transition-all interactive-el">
+                        Claim 50% Promo Now
+                    </button>
+                </div>
+
+                <!-- Annual VIP plan -->
+                <div class="reveal delay-200 p-8 rounded-3xl bg-zinc-50 dark:bg-obsidian-800/70 border border-zinc-200 dark:border-zinc-800 flex flex-col justify-between hover:-translate-y-1.5 transition-all duration-300">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-extrabold uppercase tracking-widest text-crimson-500">12-Month Elite</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-gold-500/15 text-gold-600 dark:text-gold-400 text-xs font-bold">+2 MONTHS FREE</span>
+                        </div>
+                        <h3 class="font-display text-3xl font-bold uppercase">Annual Titan VIP</h3>
+                        <div class="mt-4 flex items-baseline gap-2">
+                            <span class="font-display text-5xl font-bold">$499</span>
+                            <span class="text-zinc-400 line-through text-lg">$899</span>
+                            <span class="text-sm text-zinc-500">/ 14 mos</span>
+                        </div>
+                        <p class="text-sm text-zinc-600 dark:text-zinc-400 mt-3">
+                            Pay for 12 months, get 14 months total plus unlimited recovery spa &amp; private locker.
+                        </p>
+
+                        <ul class="mt-6 space-y-3.5 text-sm border-t border-zinc-200 dark:border-zinc-700/70 pt-6">
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-gold-500"></i> 14 Months Full Access (2 Free)</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-gold-500"></i> 6 Private 1-on-1 Coaching Sessions</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-gold-500"></i> Unlimited Daily Sauna &amp; Cold Plunge</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-gold-500"></i> Dedicated VIP Locker + Laundry Service</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-gold-500"></i> 15% Off All Anabolic Bar Shakes</li>
+                        </ul>
+                    </div>
+
+                    <button type="button" onclick="openClaimModal('Annual Titan VIP ($499)', this)" class="mt-8 w-full py-3.5 rounded-2xl border-2 border-zinc-900 dark:border-zinc-700 hover:border-gold-500 dark:hover:border-gold-500 font-extrabold text-sm uppercase tracking-wider transition-all interactive-el">
+                        Claim Titan VIP
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-zinc-100 dark:bg-obsidian-950 border-t border-zinc-200 dark:border-zinc-800/90 pt-14 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6 pb-10 border-b border-zinc-200 dark:border-zinc-800/80">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-gold-400 to-crimson-600 flex items-center justify-center text-obsidian-950">
+                        <i class="fa-solid fa-dumbbell text-lg -rotate-45"></i>
+                    </div>
+                    <div>
+                        <span class="font-display text-xl font-bold uppercase tracking-wider block leading-none">IRON <span class="text-gold-500">KING</span> GYM</span>
+                        <span class="text-xs text-zinc-500">Open 24/7 • Downtown Performance District</span>
+                    </div>
+                </div>
+
+                <!-- Social links -->
+                <div class="flex items-center gap-3">
+                    <a href="#promo" aria-label="Instagram" class="w-10 h-10 rounded-xl bg-white dark:bg-obsidian-900 border border-zinc-200 dark:border-zinc-800 hover:border-gold-500 flex items-center justify-center text-zinc-600 dark:text-zinc-400 hover:text-gold-500 transition-all interactive-el">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+                    <a href="#promo" aria-label="YouTube" class="w-10 h-10 rounded-xl bg-white dark:bg-obsidian-900 border border-zinc-200 dark:border-zinc-800 hover:border-gold-500 flex items-center justify-center text-zinc-600 dark:text-zinc-400 hover:text-gold-500 transition-all interactive-el">
+                        <i class="fa-brands fa-youtube"></i>
+                    </a>
+                    <a href="#promo" aria-label="TikTok" class="w-10 h-10 rounded-xl bg-white dark:bg-obsidian-900 border border-zinc-200 dark:border-zinc-800 hover:border-gold-500 flex items-center justify-center text-zinc-600 dark:text-zinc-400 hover:text-gold-500 transition-all interactive-el">
+                        <i class="fa-brands fa-tiktok"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Copyright & author tag -->
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-zinc-500 dark:text-zinc-400">
+                <p>&copy; 2026 IRON KING GYM. All rights reserved.</p>
+                
+                <a href="#promo" class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white dark:bg-obsidian-900 border border-zinc-200 dark:border-zinc-800 hover:border-gold-500/70 shadow-sm transition-all group interactive-el">
+                    <span class="w-2 h-2 rounded-full bg-gold-500 group-hover:animate-ping"></span>
+                    <span>Developed &amp; Designed by <strong class="text-zinc-900 dark:text-white group-hover:text-gold-500 transition-colors">Aymane Assaidi</strong></span>
+                    <i class="fa-solid fa-code text-gold-500 text-xs"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Promo claim popup modal -->
+    <div id="claim-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-obsidian-950/80 backdrop-blur-md">
+        <div id="claim-modal-card" class="relative w-full max-w-md rounded-3xl bg-white dark:bg-obsidian-900 border border-zinc-200 dark:border-zinc-800 p-6 sm:p-8 shadow-2xl transform transition-all">
+            <button id="close-modal-btn" type="button" onclick="closeClaimModal()" aria-label="Close modal" class="absolute top-5 right-5 w-9 h-9 rounded-xl bg-zinc-100 dark:bg-obsidian-800 hover:bg-crimson-500 hover:text-white flex items-center justify-center transition-colors interactive-el">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <!-- Step 1: user contact form -->
+            <div id="modal-form-view">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-500/15 text-gold-600 dark:text-gold-400 text-xs font-extrabold uppercase tracking-wider mb-3">
+                    <i class="fa-solid fa-ticket"></i> Promo Voucher Reserved
+                </div>
+                <h3 id="modal-title" class="font-display text-3xl font-bold uppercase">Lock In Your 50% Discount</h3>
+                <p class="text-sm text-zinc-500 dark:text-zinc-400 mt-1">
+                    Selected Plan: <strong id="selected-plan-label" class="text-zinc-900 dark:text-white">3-Month Pro Promo</strong>
+                </p>
+
+                <form id="promo-claim-form" class="mt-6 space-y-4">
+                    <div>
+                        <label for="member-name" class="block text-xs font-bold uppercase tracking-wider text-zinc-500 mb-1.5">Full Name</label>
+                        <input id="member-name" type="text" required="" placeholder="e.g. Alex Mercer" class="w-full px-4 py-3 rounded-xl bg-zinc-50 dark:bg-obsidian-800 border border-zinc-200 dark:border-zinc-700 focus:border-gold-500 focus:outline-none text-sm">
+                    </div>
+                    <div>
+                        <label for="member-email" class="block text-xs font-bold uppercase tracking-wider text-zinc-500 mb-1.5">Email Address</label>
+                        <input id="member-email" type="email" required="" placeholder="alex@example.com" class="w-full px-4 py-3 rounded-xl bg-zinc-50 dark:bg-obsidian-800 border border-zinc-200 dark:border-zinc-700 focus:border-gold-500 focus:outline-none text-sm">
+                    </div>
+                    <div>
+                        <label for="member-phone" class="block text-xs font-bold uppercase tracking-wider text-zinc-500 mb-1.5">Phone / WhatsApp</label>
+                        <input id="member-phone" type="tel" required="" placeholder="+1 (555) 234-5678" class="w-full px-4 py-3 rounded-xl bg-zinc-50 dark:bg-obsidian-800 border border-zinc-200 dark:border-zinc-700 focus:border-gold-500 focus:outline-none text-sm">
+                    </div>
+                    <button type="submit" class="w-full py-4 rounded-2xl bg-gradient-to-r from-gold-500 via-amber-500 to-crimson-600 text-obsidian-950 font-black text-sm uppercase tracking-wider shadow-lg shadow-gold-500/25 hover:opacity-95 transition-all interactive-el">
+                        Generate My Promo Pass <i class="fa-solid fa-bolt ml-1"></i>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Step 2: voucher code confirmation -->
+            <div id="modal-success-view" class="hidden text-center py-4 space-y-4">
+                <div class="w-16 h-16 rounded-2xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center text-3xl mx-auto">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+                <h3 class="font-display text-3xl font-bold uppercase">Spot Reserved!</h3>
+                <p class="text-sm text-zinc-600 dark:text-zinc-400">
+                    Present code <strong class="text-gold-500 font-mono text-base">IRON50-VIP</strong> at the front desk within 48 hours to activate your discounted membership &amp; free InBody scan.
+                </p>
+                <div class="p-3 rounded-xl bg-zinc-100 dark:bg-obsidian-800 border border-dashed border-gold-500 flex items-center justify-between gap-3">
+                    <span id="promo-code-value" class="font-mono font-bold text-gold-500 tracking-widest text-sm sm:text-base">IRON50-VIP</span>
+                    <button id="copy-code-btn" type="button" onclick="copyPromoCode()" class="px-3.5 py-1.5 rounded-lg bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-extrabold text-xs uppercase tracking-wider transition-all flex items-center gap-1.5 shrink-0">
+                        <i id="copy-code-icon" class="fa-regular fa-copy"></i>
+                        <span id="copy-code-label">Copy Code</span>
+                    </button>
+                </div>
+                <button type="button" onclick="closeClaimModal()" class="w-full py-3 rounded-xl bg-zinc-900 dark:bg-white text-white dark:text-obsidian-950 font-bold text-sm uppercase">
+                    Done
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page interactions -->
+    <script src="script.js"></script>
+</body>
+</html>
